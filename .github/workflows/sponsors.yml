@@ -1,0 +1,53 @@
+name: Sponsors in public release notes
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sponsors.yml, .github/sponsors.md]
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: write
+concurrency: public-release-sponsors
+jobs:
+  notes:
+    if: github.repository == 'HaDezOG/DmC-Debug-Menu' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Prepend the project banner and preserve all release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, subprocess
+          repo = 'repos/' + os.environ['GITHUB_REPOSITORY']
+          def api(path, *args, data=None):
+              return json.loads(subprocess.check_output(
+                  ['gh', 'api', repo + path, *args], input=data))
+          def document(path):
+              return base64.b64decode(api('/contents/' + path + '?ref=main')['content']).decode()
+          header = document('.github/sponsors.md')
+          assert 'https://github.com/sponsors/HaDezOG' in header
+          if os.environ['GITHUB_EVENT_NAME'] == 'release':
+              with open(os.environ['GITHUB_EVENT_PATH']) as event:
+                  ids = [json.load(event)['release']['id']]
+          else:
+              pages = api('/releases?per_page=100', '--paginate', '--slurp')
+              ids = [r['id'] for page in pages for r in page if not r['draft']]
+          for rid in ids:
+              path = '/releases/' + str(int(rid))
+              release = api(path)
+              body = release['body'] or ''
+              if release['draft'] or body.startswith(header.rstrip()):
+                  continue
+              updated = header + body
+              if api(path)['body'] != release['body']:
+                  raise ValueError('Concurrent edit: retry after review')
+              result = api(path, '-X', 'PATCH', '--input', '-',
+                           data=json.dumps({'body': updated}).encode())
+              assert result['body'].strip() == updated.strip()
+              for key in ('tag_name', 'name', 'published_at', 'prerelease', 'draft'):
+                  assert release[key] == result[key]
+              assert sorted(a['id'] for a in release['assets']) == sorted(a['id'] for a in result['assets'])
+              print('Updated description for release', rid)
