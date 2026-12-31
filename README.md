@@ -4,7 +4,7 @@ A cheat and debug menu for **DmC: Devil May Cry** on PC, made for a controller. 
 
 ![Two clones of Dante fighting four Elite Stygians beside the player](docs/allies.jpg)
 
-[**Download**](https://github.com/RFC12/DmC-Debug-Menu/releases/latest) · [Video](https://github.com/RFC12/DmC-Debug-Menu/releases/download/v1.0/DmC-Debug-Menu-demo.mp4) · [Nexus Mods](https://www.nexusmods.com/dmcdevilmaycry/mods/428) · [En español](#en-español)
+[**Download**](https://github.com/RFC12/DmC-Debug-Menu/releases/latest) · [Video](https://github.com/RFC12/DmC-Debug-Menu/releases/download/v1.0/DmC-Debug-Menu-demo.mp4) · [Nexus Mods](https://www.nexusmods.com/dmcdevilmaycry/mods/428) · [Discord](https://discord.gg/PrzD8tY5JC) · [En español](#en-español)
 
 ## What it does
 
@@ -115,6 +115,16 @@ The plugin finds Unreal Engine's object and name tables in memory, takes the pla
 
 To build it, install mingw-w64 and run `./build.sh`. It leaves the plugin in `build/`.
 
+## 💬 Join the Official Discord Community
+
+<p align="center"><a href="https://discord.gg/PrzD8tY5JC"><img src="docs/discord-banner.jpg" alt="Join the community. News, help, ideas and good company." width="100%"></a></p>
+
+Become part of the **HaDezOG | Overhaul Community**: talk directly with the developer, share your feedback, report bugs, suggest features and help shape future overhaul projects. The latest news lands there too, and it is a place to meet other players.
+
+**Your feedback helps make every project better.** It is free, and open to everybody.
+
+<p align="center"><a href="https://discord.gg/PrzD8tY5JC"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&labelColor=0b0b0e&logo=discord&logoColor=white" alt="Discord"></a></p>
+
 ## En español
 
 Un menú de trucos y depuración para **DmC: Devil May Cry** en PC, pensado para jugar con mando. Se abre con **Select + Start** o **F1** y usa las órdenes de desarrollo que siguen dentro del juego.
@@ -129,6 +139,7 @@ Un menú de trucos y depuración para **DmC: Devil May Cry** en PC, pensado para
 - **Aliados:** clones de Dante y Vergil, o cualquier monstruo, que te siguen y pelean por su cuenta contra tus enemigos.
 - **Enemigos:** salen delante, detrás, a un lado o alrededor, también en la sala de entrenamiento, donde además puedes cambiar el enemigo.
 - **Escenas:** salta la que se está viendo, sáltalas siempre o quita los logos al abrir el juego.
+- **Comunidad:** dudas, ideas y capturas en el [Discord oficial](https://discord.gg/PrzD8tY5JC).
 
 ## Credits
 
